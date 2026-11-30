@@ -2716,3 +2716,42 @@
 2026-11-26;novembro;60L1;1440;programação PCP
 2026-11-26;novembro;60L2;1440;programação PCP
 2026-11-26;novembro;CONDOR;0;não programada
+2026-11-27;novembro;MESPACK A;1440;programação PCP
+2026-11-27;novembro;MESPACK B;1440;programação PCP
+2026-11-27;novembro;MESPACK C;1440;programação PCP
+2026-11-27;novembro;MESPACK D;1440;programação PCP
+2026-11-27;novembro;MESPACK E;1140;programação PCP
+2026-11-27;novembro;MESPACK F;0;não programada
+2026-11-27;novembro;MESPACK R1;1360;programação PCP
+2026-11-27;novembro;MESPACK R2;1360;programação PCP
+2026-11-27;novembro;ENCHEDEIRA TOP DOWN;1350;programação PCP
+2026-11-27;novembro;ENCHEDEIRA COPO/LATA;0;não programada
+2026-11-27;novembro;60L1;1440;programação PCP
+2026-11-27;novembro;60L2;1440;programação PCP
+2026-11-27;novembro;CONDOR;0;não programada
+2026-11-28;novembro;MESPACK A;1440;programação PCP
+2026-11-28;novembro;MESPACK B;1440;programação PCP
+2026-11-28;novembro;MESPACK C;1440;programação PCP
+2026-11-28;novembro;MESPACK D;1440;programação PCP
+2026-11-28;novembro;MESPACK E;1440;programação PCP
+2026-11-28;novembro;MESPACK F;0;não programada
+2026-11-28;novembro;MESPACK R1;1330;programação PCP
+2026-11-28;novembro;MESPACK R2;1330;programação PCP
+2026-11-28;novembro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-11-28;novembro;ENCHEDEIRA COPO/LATA;1320;CONFERIR: falha sem programação
+2026-11-28;novembro;60L1;1410;programação PCP
+2026-11-28;novembro;60L2;1410;programação PCP
+2026-11-28;novembro;CONDOR;0;não programada
+2026-11-29;novembro;MESPACK A;1170;programação PCP
+2026-11-29;novembro;MESPACK B;1170;programação PCP
+2026-11-29;novembro;MESPACK C;1440;programação PCP
+2026-11-29;novembro;MESPACK D;1440;programação PCP
+2026-11-29;novembro;MESPACK E;1440;programação PCP
+2026-11-29;novembro;MESPACK F;0;não programada
+2026-11-29;novembro;MESPACK R1;1055;programação PCP
+2026-11-29;novembro;MESPACK R2;1055;programação PCP
+2026-11-29;novembro;ENCHEDEIRA TOP DOWN;0;não programada
+2026-11-29;novembro;ENCHEDEIRA COPO/LATA;1440;programação PCP
+2026-11-29;novembro;60L1;0;não programada
+2026-11-29;novembro;60L2;0;não programada
+2026-11-29;novembro;CONDOR;965;programação PCP
