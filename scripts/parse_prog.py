@@ -92,6 +92,16 @@ def _linhas(cs):
     return [''.join(c['text'] for c in sorted(g, key=lambda c: c['x0'])) for _, g in L]
 
 
+def _so_linha(w, C):
+    """Texto da coluna LINHA sem a descrição do produto, que às vezes invade a coluna.
+    A coluna LINHA usa letra 6,4 e a descrição, 7,6 ou mais; quando se sobrepõem, o PDF junta tudo numa
+    palavra só (ex.: 'TRADICIOFNRAASLCO' = TRADICIONAL + FRASCO). Fica só a letra pequena."""
+    cs = [c for c in C if w['x0'] - 0.5 <= c['x0'] <= w['x1'] + 0.5 and w['top'] - 2 <= c['top'] <= w['bottom'] + 1 and c['text'].strip()]
+    if not cs:
+        return w['text']
+    return ''.join(c['text'] for c in sorted(cs, key=lambda c: c['x0']) if c['size'] < 7.2)
+
+
 def ler_pagina(W, texto, C=None):
     # data da programação e emissão
     md = re.search(r'(\d{1,2}) de (\w+) de (\d{4})', texto)
@@ -113,8 +123,9 @@ def ler_pagina(W, texto, C=None):
         y1 = min(y + 7, nxt - 11)        # o status fica um pouco abaixo do código; os horários da próxima linha ficam ~6 acima dela
         band = [w for w in W if y0 < w['top'] <= y1]
         desc = ' '.join(w['text'] for w in sorted(band, key=lambda w: w['x0']) if abs(w['top'] - y) < 2 and 75 < w['x0'] < lin_ini)
-        linha = ' '.join(w['text'] for w in sorted(band, key=lambda w: w['x0'])
-                         if y - 12 < w['top'] < y + 2 and lin_ini <= w['x0'] < lin_fim)
+        lw = [w for w in sorted(band, key=lambda w: w['x0']) if y - 12 < w['top'] < y + 2 and w['x1'] > lin_ini - 30 and w['x0'] < lin_fim]
+        linha = ' '.join(_so_linha(w, C) for w in lw).strip()
+        linha = re.sub(r'\s+', ' ', linha)
         # descrição longa invade a coluna LINHA e o PDF cola as palavras ("...C/ SALMESPACK" + "G"):
         # devolve o "MESPACK" para a linha
         m = re.search(r'(MESPACK|RETORT)$', desc)
