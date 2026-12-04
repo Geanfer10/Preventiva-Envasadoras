@@ -2444,7 +2444,7 @@
 2026-10-19;outubro;MESPACK G;0;não programada
 2026-10-19;outubro;MESPACK R1;1370;programação PCP
 2026-10-19;outubro;MESPACK R2;1370;programação PCP
-2026-10-19;outubro;ENCHEDEIRA TOP DOWN;0;não programada
+2026-10-19;outubro;ENCHEDEIRA TOP DOWN;1200;programação PCP
 2026-10-19;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-19;outubro;60L1;1170;programação PCP
 2026-10-19;outubro;60L2;1170;programação PCP
@@ -2458,7 +2458,7 @@
 2026-10-20;outubro;MESPACK G;0;não programada
 2026-10-20;outubro;MESPACK R1;1310;programação PCP
 2026-10-20;outubro;MESPACK R2;1310;programação PCP
-2026-10-20;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-20;outubro;ENCHEDEIRA TOP DOWN;1340;programação PCP
 2026-10-20;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-20;outubro;60L1;1340;programação PCP
 2026-10-20;outubro;60L2;1340;programação PCP
@@ -2472,7 +2472,7 @@
 2026-10-21;outubro;MESPACK G;0;não programada
 2026-10-21;outubro;MESPACK R1;1440;programação PCP
 2026-10-21;outubro;MESPACK R2;1440;programação PCP
-2026-10-21;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-21;outubro;ENCHEDEIRA TOP DOWN;885;programação PCP
 2026-10-21;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-21;outubro;60L1;1400;programação PCP
 2026-10-21;outubro;60L2;1400;programação PCP
@@ -2556,7 +2556,7 @@
 2026-10-27;outubro;MESPACK G;0;não programada
 2026-10-27;outubro;MESPACK R1;1270;programação PCP
 2026-10-27;outubro;MESPACK R2;1270;programação PCP
-2026-10-27;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-27;outubro;ENCHEDEIRA TOP DOWN;1440;programação PCP
 2026-10-27;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-27;outubro;60L1;955;programação PCP
 2026-10-27;outubro;60L2;955;programação PCP
@@ -2570,7 +2570,7 @@
 2026-10-28;outubro;MESPACK G;0;não programada
 2026-10-28;outubro;MESPACK R1;1319;programação PCP
 2026-10-28;outubro;MESPACK R2;1319;programação PCP
-2026-10-28;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-28;outubro;ENCHEDEIRA TOP DOWN;750;programação PCP
 2026-10-28;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-28;outubro;60L1;750;programação PCP
 2026-10-28;outubro;60L2;750;programação PCP
@@ -2584,7 +2584,7 @@
 2026-10-29;outubro;MESPACK G;0;não programada
 2026-10-29;outubro;MESPACK R1;1340;programação PCP
 2026-10-29;outubro;MESPACK R2;1340;programação PCP
-2026-10-29;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-29;outubro;ENCHEDEIRA TOP DOWN;1200;programação PCP
 2026-10-29;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-29;outubro;60L1;1319;programação PCP
 2026-10-29;outubro;60L2;1319;programação PCP
@@ -2598,7 +2598,7 @@
 2026-10-30;outubro;MESPACK G;0;não programada
 2026-10-30;outubro;MESPACK R1;1319;programação PCP
 2026-10-30;outubro;MESPACK R2;1319;programação PCP
-2026-10-30;outubro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-10-30;outubro;ENCHEDEIRA TOP DOWN;1440;programação PCP
 2026-10-30;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-30;outubro;60L1;1319;programação PCP
 2026-10-30;outubro;60L2;1319;programação PCP
@@ -2612,7 +2612,7 @@
 2026-10-31;outubro;MESPACK G;0;não programada
 2026-10-31;outubro;MESPACK R1;895;programação PCP
 2026-10-31;outubro;MESPACK R2;895;programação PCP
-2026-10-31;outubro;ENCHEDEIRA TOP DOWN;0;não programada
+2026-10-31;outubro;ENCHEDEIRA TOP DOWN;1170;programação PCP
 2026-10-31;outubro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-10-31;outubro;60L1;0;não programada
 2026-10-31;outubro;60L2;0;não programada
@@ -2785,8 +2785,8 @@
 2026-11-16;novembro;60L1;1170;programação PCP
 2026-11-16;novembro;60L2;1170;programação PCP
 2026-11-16;novembro;CONDOR;0;não programada
-2026-11-17;novembro;MESPACK A;870;programação PCP
-2026-11-17;novembro;MESPACK B;870;programação PCP
+2026-11-17;novembro;MESPACK A;1410;programação PCP
+2026-11-17;novembro;MESPACK B;1410;programação PCP
 2026-11-17;novembro;MESPACK C;1200;programação PCP
 2026-11-17;novembro;MESPACK D;1200;programação PCP
 2026-11-17;novembro;MESPACK E;1440;programação PCP
@@ -2963,7 +2963,7 @@
 2026-11-29;novembro;MESPACK R1;1055;programação PCP
 2026-11-29;novembro;MESPACK R2;1055;programação PCP
 2026-11-29;novembro;ENCHEDEIRA TOP DOWN;0;não programada
-2026-11-29;novembro;ENCHEDEIRA COPO/LATA;1440;programação PCP
+2026-11-29;novembro;ENCHEDEIRA COPO/LATA;1320;CONFERIR: falha sem programação
 2026-11-29;novembro;60L1;0;não programada
 2026-11-29;novembro;60L2;0;não programada
 2026-11-29;novembro;CONDOR;965;programação PCP
@@ -2990,7 +2990,7 @@
 2026-12-01;dezembro;MESPACK G;1440;programação PCP
 2026-12-01;dezembro;MESPACK R1;1330;programação PCP
 2026-12-01;dezembro;MESPACK R2;1330;programação PCP
-2026-12-01;dezembro;ENCHEDEIRA TOP DOWN;1320;CONFERIR: falha sem programação
+2026-12-01;dezembro;ENCHEDEIRA TOP DOWN;1440;programação PCP
 2026-12-01;dezembro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-12-01;dezembro;60L1;1410;programação PCP
 2026-12-01;dezembro;60L2;1410;programação PCP
@@ -3018,7 +3018,7 @@
 2026-12-03;dezembro;MESPACK G;1440;programação PCP
 2026-12-03;dezembro;MESPACK R1;1310;programação PCP
 2026-12-03;dezembro;MESPACK R2;1310;programação PCP
-2026-12-03;dezembro;ENCHEDEIRA TOP DOWN;810;programação PCP
+2026-12-03;dezembro;ENCHEDEIRA TOP DOWN;1410;programação PCP
 2026-12-03;dezembro;ENCHEDEIRA COPO/LATA;0;não programada
 2026-12-03;dezembro;60L1;1410;programação PCP
 2026-12-03;dezembro;60L2;1410;programação PCP
