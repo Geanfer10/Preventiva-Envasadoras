@@ -15,7 +15,7 @@ ST_OK = {'PROD', 'CIP', 'SETUP', 'ENXAGUE', 'LIMPEZA', 'TESTE', 'PARADA'}
 DUR_EVENTO = {'ENXAGUE': 40}
 MESES = {m: i + 1 for i, m in enumerate(['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
                                            'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'])}
-MP_LETRA = {'A': 'ATO-MP01', 'B': 'ATO-MP02', 'C': 'ATO-MP03', 'D': 'ATO-MP04', 'E': 'ATO-MP05', 'F': 'ATO-MP07',
+MP_LETRA = {'A': 'ATO-MP01', 'B': 'ATO-MP02', 'C': 'ATO-MP03', 'D': 'ATO-MP04', 'E': 'ATO-MP05', 'F': 'ATO-MP07', 'G': 'ATO-MP09',
             'R1': 'VEG-MP06', 'R2': 'VEG-MP08'}
 
 
@@ -31,7 +31,7 @@ def maquinas_da_linha(linha):
     if 'RETORT' in L:
         out += [MP_LETRA['R' + n] for n in re.findall(r'\b([12])\b', base)] or [MP_LETRA['R1'], MP_LETRA['R2']]
     elif 'MESPACK' in L:
-        for tk in re.findall(r'\b(R[12]|[A-F])\b', base.replace('MESPACK', '')):
+        for tk in re.findall(r'\b(R[12]|[A-G])\b', base.replace('MESPACK', '')):
             out.append(MP_LETRA[tk])
     elif re.search(r'\b60\s*L', L):
         out += [{'1': 'VEG-EC02', '2': 'VEG-EC03'}[n] for n in re.findall(r'\b([12])\b', base.replace('60L', ''))]
@@ -115,6 +115,12 @@ def ler_pagina(W, texto, C=None):
         desc = ' '.join(w['text'] for w in sorted(band, key=lambda w: w['x0']) if abs(w['top'] - y) < 2 and 75 < w['x0'] < lin_ini)
         linha = ' '.join(w['text'] for w in sorted(band, key=lambda w: w['x0'])
                          if y - 12 < w['top'] < y + 2 and lin_ini <= w['x0'] < lin_fim)
+        # descrição longa invade a coluna LINHA e o PDF cola as palavras ("...C/ SALMESPACK" + "G"):
+        # devolve o "MESPACK" para a linha
+        m = re.search(r'(MESPACK|RETORT)$', desc)
+        if m and not re.search(r'MESPACK|RETORT', linha):
+            desc = desc[:m.start()].rstrip()
+            linha = (m.group(1) + ' ' + linha).strip()
         bandc = [c for c in C if y0 < c['top'] <= y1 and c['text'].strip()]
         turnos = []
         for t, (xa, xb) in cols.items():
@@ -142,8 +148,8 @@ def maquinas_do_aviso(txt):
     """Quais máquinas um aviso do PCP cita (MESPACK F, RETORT, 60L, TOP DOWN, CONDOR...)."""
     T = sem_acento(txt)
     out = []
-    for m in re.finditer(r'MESPACK\s+((?:R[12]|[A-F])(?:\s*(?:,|&|E)\s*(?:R[12]|[A-F]))*)', T):
-        out += [MP_LETRA[tk] for tk in re.findall(r'\b(R[12]|[A-F])\b', m.group(1))]
+    for m in re.finditer(r'MESPACK\s+((?:R[12]|[A-G])(?:\s*(?:,|&|E)\s*(?:R[12]|[A-G]))*)', T):
+        out += [MP_LETRA[tk] for tk in re.findall(r'\b(R[12]|[A-G])\b', m.group(1))]
     for chave in ('RETORT', '60L', 'SERAC', 'TOP DOWN', 'TOPDOWN', 'FRASCO', 'CONDOR', '1,7KG', 'COPO', '3100', '4KG'):
         if chave in T:
             out += maquinas_da_linha(chave + (' 1 & 2' if chave in ('RETORT', '60L') else ''))
@@ -163,12 +169,12 @@ def janelas(prog):
     """Para cada máquina: intervalos de produção, horas programadas e janelas sem produção."""
     obs_txt = sem_acento(' '.join(prog['obs']))
     so_cip = set()      # máquinas que, pela observação, são as únicas a fazer CIP no grupo
-    for m in re.finditer(r'CIP APENAS NA[S]?\s+((?:MESPACK\s+)?(?:R[12]|[A-F])(?:\s*(?:E|,|&)\s*(?:R[12]|[A-F]))*)', obs_txt):
-        for tk in re.findall(r'\b(R[12]|[A-F])\b', m.group(1).replace('MESPACK', '')):
+    for m in re.finditer(r'CIP APENAS NA[S]?\s+((?:MESPACK\s+)?(?:R[12]|[A-G])(?:\s*(?:E|,|&)\s*(?:R[12]|[A-G]))*)', obs_txt):
+        for tk in re.findall(r'\b(R[12]|[A-G])\b', m.group(1).replace('MESPACK', '')):
             so_cip.add(MP_LETRA[tk])
     nao_cip = set()     # "NÃO CIPAR MESPACK E": essa máquina fica parada, mas sem fazer CIP
-    for m in re.finditer(r'NAO CIPAR\s+((?:MESPACK\s+)?(?:R[12]|[A-F])(?:\s*(?:E|,|&)\s*(?:R[12]|[A-F]))*)', obs_txt):
-        for tk in re.findall(r'\b(R[12]|[A-F])\b', m.group(1).replace('MESPACK', '')):
+    for m in re.finditer(r'NAO CIPAR\s+((?:MESPACK\s+)?(?:R[12]|[A-G])(?:\s*(?:E|,|&)\s*(?:R[12]|[A-G]))*)', obs_txt):
+        for tk in re.findall(r'\b(R[12]|[A-G])\b', m.group(1).replace('MESPACK', '')):
             nao_cip.add(MP_LETRA[tk])
     prog['avisos'] = []
     for o in prog['obs']:

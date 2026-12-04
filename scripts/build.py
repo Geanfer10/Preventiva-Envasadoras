@@ -22,12 +22,12 @@ FAMILIAS_ENVASE = ['MSP', 'MPS', 'ENC', 'ENA']                       # famílias
 AREAS = {'LINHA ATOMATADOS': 'Atomatados', 'LINHA POLPA': 'Polpa', 'LINHA VEGETAIS': 'Vegetais'}
 # nome do equipamento na BASE_PCM -> id da máquina no painel
 PCM_MAQ = {'CONDOR': 'VEG-RC07', 'MESPACK A': 'ATO-MP01', 'MESPACK B': 'ATO-MP02', 'MESPACK C': 'ATO-MP03', 'MESPACK D': 'ATO-MP04',
-           'MESPACK E': 'ATO-MP05', 'MESPACK F': 'ATO-MP07', 'MESPACK R1': 'VEG-MP06', 'MESPACK R2': 'VEG-MP08',
+           'MESPACK E': 'ATO-MP05', 'MESPACK F': 'ATO-MP07', 'MESPACK G': 'ATO-MP09', 'MESPACK R1': 'VEG-MP06', 'MESPACK R2': 'VEG-MP08',
            'ENCHEDEIRA TOP DOWN': 'ATO-EC08', 'ENCHEDEIRA COPO/LATA': 'ATO-EC06', '60L1': 'VEG-EC02', '60L2': 'VEG-EC03'}
 INCLUIR_TAG = {'RC07'}                                               # máquinas fora das famílias acima (RC07 = Recravadeira Condor)
 IGNORAR_TAG = {'ETH'}
 H_PADRAO = 22                                                        # horas disponíveis/dia quando não há programação do PCP
-MAQ_MTBF = ['MESPACK A', 'MESPACK B', 'MESPACK C', 'MESPACK D', 'MESPACK E', 'MESPACK F', 'MESPACK R1', 'MESPACK R2',
+MAQ_MTBF = ['MESPACK A', 'MESPACK B', 'MESPACK C', 'MESPACK D', 'MESPACK E', 'MESPACK F', 'MESPACK G', 'MESPACK R1', 'MESPACK R2',
             'ENCHEDEIRA TOP DOWN', 'ENCHEDEIRA COPO/LATA', '60L1', '60L2', 'CONDOR']
 MESES_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro',
             'novembro', 'dezembro']                                                # TAGs que não são envasadoras
@@ -371,10 +371,10 @@ def main():
     planos, fora = ler_planos(xlsx, base, ms)
     execs = ler_execucoes(xlsx, planos)
     b = ler_pcm(a.pcm, base) if a.pcm and os.path.exists(a.pcm) else None
+    progs = programacoes()          # antes das horas: as horas leem os JSON que esta etapa acabou de gravar
     conferir, HD = horas_disponiveis(b) if b is not None else ([], {})
     F = falhas(b, HD) if b is not None else dict(fal={}, meses=[], diasMes={}, falw={}, semanas=[], diasSem={}, comp=[],
                                               pcmPeriodo=['', ''], pcmReg=0)
-    progs = programacoes()
     issues = qualidade(xlsx, base, b)
     if b is not None:
         for c in conferir:

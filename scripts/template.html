@@ -692,7 +692,7 @@ function corretiva(P){
 }
 
 // programação do dia (PDF do PCP)
-const PROG_MAQ=['ATO-MP01','ATO-MP02','ATO-MP03','ATO-MP04','ATO-MP05','ATO-MP07','VEG-MP06','VEG-MP08','ATO-EC08','ATO-EC06','ATO-EC07','VEG-EC01','VEG-EC02','VEG-EC03','VEG-EC04'].filter(id=>M[id]);
+const PROG_MAQ=['ATO-MP01','ATO-MP02','ATO-MP03','ATO-MP04','ATO-MP05','ATO-MP07','ATO-MP09','VEG-MP06','VEG-MP08','ATO-EC08','ATO-EC06','ATO-EC07','VEG-EC01','VEG-EC02','VEG-EC03','VEG-EC04'].filter(id=>M[id]);
 const hm2=m=>{const x=(m+390)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const dur=m=>m>=60?`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`:`${m} min`;
 const EVN={CIP:'CIP',SETUP:'Setup',ENXAGUE:'Enxágue','PARADA SEM CIP':'Parada (sem CIP)','SEM PRODUÇÃO':'Sem produção',LIMPEZA:'Limpeza',TESTE:'Teste',PARADA:'Parada'};
