@@ -2967,8 +2967,8 @@
 2026-11-29;novembro;60L1;0;não programada
 2026-11-29;novembro;60L2;0;não programada
 2026-11-29;novembro;CONDOR;965;programação PCP
-2026-11-30;novembro;MESPACK A;1410;programação PCP
-2026-11-30;novembro;MESPACK B;1410;programação PCP
+2026-11-30;novembro;MESPACK A;1370;programação PCP
+2026-11-30;novembro;MESPACK B;1370;programação PCP
 2026-11-30;novembro;MESPACK C;1200;programação PCP
 2026-11-30;novembro;MESPACK D;1200;programação PCP
 2026-11-30;novembro;MESPACK E;1200;programação PCP
@@ -3079,3 +3079,17 @@
 2026-12-08;dezembro;60L1;1380;programação PCP
 2026-12-08;dezembro;60L2;1380;programação PCP
 2026-12-08;dezembro;CONDOR;1320;CONFERIR: falha sem programação
+2026-12-09;dezembro;MESPACK A;1050;programação PCP
+2026-12-09;dezembro;MESPACK B;1050;programação PCP
+2026-12-09;dezembro;MESPACK C;1290;programação PCP
+2026-12-09;dezembro;MESPACK D;1290;programação PCP
+2026-12-09;dezembro;MESPACK E;1320;programação PCP
+2026-12-09;dezembro;MESPACK F;1320;programação PCP
+2026-12-09;dezembro;MESPACK G;1320;programação PCP
+2026-12-09;dezembro;MESPACK R1;1250;programação PCP
+2026-12-09;dezembro;MESPACK R2;1250;programação PCP
+2026-12-09;dezembro;ENCHEDEIRA TOP DOWN;0;não programada
+2026-12-09;dezembro;ENCHEDEIRA COPO/LATA;1320;CONFERIR: falha sem programação
+2026-12-09;dezembro;60L1;845;programação PCP
+2026-12-09;dezembro;60L2;845;programação PCP
+2026-12-09;dezembro;CONDOR;475;programação PCP
